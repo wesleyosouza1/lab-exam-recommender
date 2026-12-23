@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Exam Recommender</title>
+<style>
+:root { --ink:#17212b; --soft:#586673; --line:#d5dce1; --paper:#fff; --bg:#eef2f3;
+  --accent:#a3203f; --tint:#f8e9ed; --ok:#176b4d; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:860px; margin:0 auto; padding:32px 20px 48px; }
+h1 { font-size:1.75rem; line-height:1.2; margin:0 0 8px; }
+h2 { font-size:1.1rem; margin:0; }
+p { margin:0 0 12px; }
+a { color:var(--accent); }
+.soft { color:var(--soft); }
+.panel { background:var(--paper); border:1px solid var(--line); border-radius:8px;
+  padding:20px; margin-top:20px; }
+.controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+label { font-weight:600; }
+select, button { font:inherit; min-height:44px; padding:8px 14px; border-radius:6px;
+  border:1px solid #8796a1; background:var(--paper); color:var(--ink); }
+select { display:block; margin-top:4px; min-width:190px; }
+button { cursor:pointer; }
+button.main { background:var(--accent); border-color:var(--accent); color:#fff; }
+:focus-visible { outline:3px solid #2b6cb0; outline-offset:2px; }
+.facts { margin:16px 0 0; }
+ol { list-style:none; margin:16px 0 0; padding:0; }
+li { display:grid; grid-template-columns:1fr auto; gap:4px 20px; padding:14px 0;
+  border-top:1px solid var(--line); }
+.exam { font-weight:650; font-size:1.05rem; }
+.volume { text-align:right; font-variant-numeric:tabular-nums; }
+.volume b { font-size:1.25rem; }
+.why, .after { grid-column:1/-1; }
+.after { padding:6px 10px; border-radius:6px; background:var(--bg); }
+.after.yes { color:var(--ok); font-weight:600; }
+.head { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+  align-items:center; }
+.note { background:var(--tint); border-color:#e6c3cc; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Which exam could this laboratory start buying?</h1>
+  <p class="soft">Pick a partner laboratory. The list uses only orders up to
+    September 2024 and explains each suggestion. All data is fictional.</p>
+
+  <section class="panel">
+    <div class="controls">
+      <label>Laboratory <select id="lab"></select></label>
+      <button id="random">Pick one at random</button>
+    </div>
+    <p class="facts" id="facts"></p>
+  </section>
+
+  <section class="panel">
+    <div class="head">
+      <h2>Suggested exams</h2>
+      <button class="main" id="reveal" aria-pressed="false"></button>
+    </div>
+    <ol id="items" aria-live="polite"></ol>
+  </section>
+
+  <section class="panel note">
+    <p><b>How good is it?</b> About 1 in 18 suggestions was bought in the next three
+      months. That is close to simply suggesting popular exams. The clearer gain is
+      in the expected volume.</p>
+    <a href="https://github.com/wesleyosouza1/lab-exam-recommender">Code, results
+      and limitations</a>
+  </section>
+</main>
+<script src="demo_data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let revealed = false;
+
+function add(parent, tag, className, text) {
+  const node = parent.appendChild(document.createElement(tag));
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function show() {
+  const lab = LABS[$("lab").value];
+  $("facts").textContent = `${lab.region} region. ${lab.orders} orders per month, ` +
+    `${lab.exams} different exams. Buys most: ${lab.top.join(", ")}.`;
+  $("reveal").textContent = revealed ? "Hide what happened" : "Show what happened next";
+  $("reveal").setAttribute("aria-pressed", revealed);
+  $("items").replaceChildren();
+  if (!lab.items.length) {
+    add($("items"), "li", "", "No rule applies to this laboratory.");
+  }
+  for (const item of lab.items) {
+    const row = add($("items"), "li", "", "");
+    add(row, "span", "exam", item.exam);
+    const volume = add(row, "span", "volume", "");
+    add(volume, "b", "", item.monthly_volume);
+    volume.append(" orders/month");
+    add(row, "span", "why soft", `It already buys ${item.because_of}. In similar ` +
+      `laboratories, ${Math.round(item.confidence * 100)}% of those orders also ` +
+      `include ${item.exam}.`);
+    if (revealed) add(row, "span", item.bought ? "after yes" : "after", item.bought
+      ? `Bought in the next three months: ${item.actual} orders/month.`
+      : "Not bought in the next three months.");
+  }
+}
+
+LABS.forEach((lab, i) => $("lab").add(new Option(lab.lab, i)));
+$("lab").onchange = show;
+$("random").onclick = () => {
+  $("lab").value = Math.floor(Math.random() * LABS.length);
+  show();
+};
+$("reveal").onclick = () => { revealed = !revealed; show(); };
+show();
+</script>
+</body>
+</html>

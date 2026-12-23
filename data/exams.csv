@@ -1,0 +1,58 @@
+exam,family
+CBC,Routine
+Glucose,Routine
+Creatinine,Routine
+Urea,Routine
+Urinalysis,Routine
+CRP,Routine
+Total cholesterol,Lipids
+HDL,Lipids
+LDL,Lipids
+Triglycerides,Lipids
+ApoB,Lipids
+Lp(a),Lipids
+AST,Liver
+ALT,Liver
+GGT,Liver
+Alkaline phosphatase,Liver
+Bilirubin,Liver
+Albumin,Liver
+TSH,Thyroid
+Free T4,Thyroid
+Total T3,Thyroid
+Anti-TPO,Thyroid
+Anti-TG,Thyroid
+TRAb,Thyroid
+FSH,Hormones
+LH,Hormones
+Estradiol,Hormones
+Prolactin,Hormones
+Testosterone,Hormones
+SHBG,Hormones
+AMH,Hormones
+Vitamin D,Vitamins
+Vitamin B12,Vitamins
+Folate,Vitamins
+Ferritin,Vitamins
+Zinc,Vitamins
+HIV,Infection
+HBsAg,Infection
+Anti-HCV,Infection
+Syphilis,Infection
+Toxoplasma IgG,Infection
+CMV IgG,Infection
+ANA,Autoimmune
+Rheumatoid factor,Autoimmune
+Anti-CCP,Autoimmune
+Anti-dsDNA,Autoimmune
+C3,Autoimmune
+C4,Autoimmune
+PSA,Tumor markers
+CEA,Tumor markers
+CA 125,Tumor markers
+CA 19-9,Tumor markers
+AFP,Tumor markers
+Karyotype,Genetics
+BRCA panel,Genetics
+Factor V Leiden,Genetics
+HLA-B27,Genetics
