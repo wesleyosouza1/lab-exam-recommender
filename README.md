@@ -1,5 +1,7 @@
 # Lab exam recommender
 
+[![Tests](https://github.com/wesleyosouza1/lab-exam-recommender/actions/workflows/tests.yml/badge.svg)](https://github.com/wesleyosouza1/lab-exam-recommender/actions/workflows/tests.yml)
+
 Suggests new exams to partner laboratories of a diagnostics company, explains why,
 and estimates how many orders each one would bring.
 
